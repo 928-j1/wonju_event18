@@ -1478,11 +1478,17 @@ html lang="ko" class="dark">
               const bar = document.createElement("button");
               bar.type = "button";
               bar.style.gridColumn = `span ${span} / span ${span}`;
-              bar.className = `event-span-bar pointer-events-auto text-left px-2 py-0.5 text-[11px] font-bold truncate border shadow-2xs cursor-pointer ${colorClass} ${
-                isEnded ? "line-through decoration-2 opacity-55 saturate-50" : ""
-              } ${
-                seg.isRealStart ? "rounded-l-md" : "border-l-2 border-dashed border-white/80"
-              } ${seg.isRealEnd ? "rounded-r-md" : ""}`;
+              bar.className = `event-span-bar pointer-events-auto
+              text-left px-2 py-0.5 text-[11px] font-bold
+              truncate cursor-pointer
+              bg-white dark:bg-slate-800
+              text-slate-900 dark:text-slate-100
+              rounded-md
+              ring-1 ring-inset ring-slate-200 dark:ring-slate-700
+              border-l-2 border-solid ${colorClass}
+              ${isEnded ? "line-through decoration-2 opacity-55 saturate-50" : ""}
+              `;
+
               bar.textContent = trStr(seg.event.title);
               bar.title = `${trStr(seg.event.title)} (${seg.event.startDate} ~ ${seg.event.endDate})`;
 
